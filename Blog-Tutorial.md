@@ -1,0 +1,246 @@
+# ブログチュートリアル
+
+## プロジェクトファイル外観
+
+TODO
+
+* 基本ディレクトリ構成
+* ファイルの役割
+* フロントコントローラ、アプリケーションカーネル、コンフィギュレーションファイル
+
+# バンドル生成
+
+MyBlogBundleを作成する
+
+以下のコマンドを実行
+
+```
+$ php app/console generate:bundle --namespace=My/BlogBundle --format=annotation
+```
+
+```
+  Welcome to the Symfony2 bundle generator
+
+In your code, a bundle is often referenced by its name. It can be the
+concatenation of all namespace parts but it's really up to you to come
+up with a unique name (a good practice is to start with the vendor name).
+Based on the namespace, we suggest MyBlogBundle.
+
+Bundle name [MyBlogBundle]:
+
+The bundle can be generated anywhere. The suggested default directory uses
+the standard conventions.
+
+Target directory [/path/to/work/Symfony/src]:
+
+To help you get started faster, the command can generate some
+code snippets for you.
+
+Do you want to generate the whole directory structure [no]? yes
+
+
+  Summary before generation
+
+
+You are going to generate a "My\BlogBundle\MyBlogBundle" bundle
+in "/path/to/work/Symfony/src/" using the "annotation" format.
+
+Do you confirm generation [yes]?
+
+
+  Bundle generation
+
+
+Generating the bundle code: OK
+Checking that the bundle is autoloaded: OK
+Confirm automatic update of your Kernel [yes]?
+Enabling the bundle inside the Kernel: OK
+Confirm automatic update of the Routing [yes]?
+Importing the bundle routing resource: OK
+
+
+  You can now start using the generated code!
+
+```
+
+追加されたファイル
+
+```
+modified: app/AppKernel.php
+modified: app/config/routing.yml
+new file: src/My/BlogBundle/Controller/DefaultController.php
+new file: src/My/BlogBundle/DependencyInjection/Configuration.php
+new file: src/My/BlogBundle/DependencyInjection/MyBlogExtension.php
+new file: src/My/BlogBundle/MyBlogBundle.php
+new file: src/My/BlogBundle/Resources/config/routing.yml
+new file: src/My/BlogBundle/Resources/config/services.yml
+new file: src/My/BlogBundle/Resources/doc/index.rst
+new file: src/My/BlogBundle/Resources/translations/messages.fr.xlf
+new file: src/My/BlogBundle/Resources/views/Default/index.html.twig
+new file: src/My/BlogBundle/Tests/Controller/DefaultControllerTest.php
+```
+
+http://localhost:8000/app_dev.php/hello/Fabien
+
+## Postエンティティを作る
+
+Entityを生成するコマンドを実行
+
+```
+$ php app/console generate:doctrine:entity --entity=MyBlogBundle:Post --format=annotation --fields="title:string(255) body:text createdAt:datetime updatedAt:datetime"
+```
+
+```
+  Welcome to the Doctrine2 entity generator
+
+
+
+This command helps you generate Doctrine2 entities.
+
+First, you need to give the entity name you want to generate.
+You must use the shortcut notation like AcmeBlogBundle:Post.
+
+The Entity shortcut name [MyBlogBundle:Post]:
+
+Determine the format to use for the mapping information.
+
+Configuration format (yml, xml, php, or annotation) [annotation]:
+
+Instead of starting with a blank entity, you can add some fields now.
+Note that the primary key will be added automatically (named id).
+
+Available types: array, simple_array, json_array, object,
+boolean, integer, smallint, bigint, string, text, datetime, datetimetz,
+date, time, decimal, float, blob, guid.
+
+New field name (press <return> to stop adding fields):
+
+Do you want to generate an empty repository class [no]? yes
+
+
+  Summary before generation
+
+
+You are going to generate a "MyBlogBundle:Post" Doctrine2 entity
+using the "annotation" format.
+
+Do you confirm generation [yes]? yes
+
+
+  Entity generation
+
+
+Generating the entity code: OK
+
+
+  You can now start using the generated code!
+
+```
+
+以下のファイルが生成されます。
+
+> 	new file:   src/My/BlogBundle/Entity/Post.php
+> 	new file:   src/My/BlogBundle/Entity/PostRepository.php
+
+
+テーブル作成
+----------
+
+MySQLにテーブルを作成します
+
+```
+$ php app/console doctrine:schema:create
+```
+
+MySQLの設定(parameters.yml)の設定がうまくいっていれば、下記の通りテーブルスキーマーが生成されます。
+
+```
+ATTENTION: This operation should not be executed in a production environment.
+
+Creating database schema...
+Database schema created successfully!
+```
+
+
+## コントローラー作成
+
+一覧ページと、個別記事ページを作成します。
+
+annotationを用いてroutingを定義します。
+
+```php
+src/My/BlogBundle/Controller/BlogController.php
+<?php
+
+namespace My\BlogBundle\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
+
+/**
+ * @Route("/blog")
+ */
+class BlogController extends Controller
+{
+    /**
+     * @Route("/")
+     */
+    public function indexAction()
+    {
+        $em = $this->get('doctrine')->getEntityManager();
+        $posts = $em->getRepository('MyBlogBundle:Post')->findAll();
+
+        return array('posts' => $posts);
+    }
+}
+```
+
+## テンプレート作成
+
+TODO
+
+データを入れてみます。
+```
+mysql> INSERT INTO Post (title, body, createdAt, UpdatedAt) values ('初めての投稿', '初めての投稿です。', NOW(), NOW());
+```
+
+以下にアクセスして表示を確認してみて下さい。
+
+http://localhost:8000/app_dev.php/blog/
+
+
+bootstrapを導入
+--------------
+
+※ブログチュートリアルとは直接関係がないので余裕があればやってみて下さい。
+
+以下からダウンロード
+http://twitter.github.io/bootstrap/getting-started.html
+
+以下のディレクトリに展開
+> src/My/BlogBundle/Resources/public/
+
+webディレクトリ以下にシンボリックリンクを張る
+```
+$ app/console assets:install --symlink web
+```
+```
+Installing assets using the symlink option
+Installing assets for Symfony\Bundle\FrameworkBundle into web/bundles/framework
+Installing assets for My\BlogBundle into web/bundles/myblog
+Installing assets for Acme\DemoBundle into web/bundles/acmedemo
+Installing assets for Sensio\Bundle\DistributionBundle into web/bundles/sensiodistribution
+```
+
+## テンプレートの継承
+
+ベーステンプレートの作成し、それを継承するようにします。
+
+TODO
+
+## フォームの作成
+
+ファイルの先頭の方で追記します。
+
+use My\BlogBundle\Entity\Post;
