@@ -151,8 +151,7 @@ Generating the entity code: OK
 > 	new file:   src/My/BlogBundle/Entity/PostRepository.php
 
 
-テーブル作成
-----------
+### テーブル作成
 
 MySQLにテーブルを作成します
 
@@ -207,7 +206,7 @@ class BlogController extends Controller
 }
 ```
 
-## テンプレート作成
+### テンプレート作成
 
 ```
 <h1>Blog posts</h1>
@@ -351,9 +350,10 @@ Installing assets for Acme\DemoBundle into web/bundles/acmedemo
 Installing assets for Sensio\Bundle\DistributionBundle into web/bundles/sensiodistribution
 ```
 
-## テンプレートの継承
+## 4.テンプレートの継承
 
-ベーステンプレートの作成し、それを継承するようにします。
+ヘッダー等を共通で使いまわす為に、ベーステンプレートの作成しそれを継承するようにします。
+先ほどのところでtwitter-bootstarapの導入ができていれば、デザインが適用されるようになります。
 
 まず、base.html.twigの作成
 
@@ -432,8 +432,41 @@ src/My/BlogBundle/Resources/views/Blog/show.html.twig
 <p><a href="{{ path('blog_index') }}">一覧に戻る</a></p>
 {% endblock content %}
 ```
-## フォームの作成
+## 4 新規作成・編集・削除機能の作成
 
-ファイルの先頭の方で追記します。
+まずは新規作成から
+
+Controllerの先頭の方でuse文を追記しますので注意して下さい。
+
+```
+<?php
+// ...
 
 use My\BlogBundle\Entity\Post;
+
+class BlogController extends Controller
+{
+    // ...
+
+}
+```
+
+index.html.twig に「新しい記事を書く」ボタンを設置
+```
+src/My/BlogBundle/Resources/views/Blog/index.html.twig
+
+{% block content %}
+<div>
+  <a class="btn btn-primary" href="{{ path('blog_new') }}">新しい記事を書く</a>
+</div>
+<table class="table">
+  <thead>
+    <tr>
+        <td>ID</td>
+        <td>タイトル</td>
+        <td>作成日</td>
+    </tr>
+  </thead>
+  <tbody>
+  // ...
+```
