@@ -8,7 +8,7 @@ TODO
 * ファイルの役割
 * フロントコントローラ、アプリケーションカーネル、コンフィギュレーションファイル
 
-# バンドル生成
+# 1.バンドル生成
 
 MyBlogBundleを作成する
 
@@ -90,7 +90,7 @@ $ php -S localhost:8000 -t /path/to/work/Symfony/web/
 ホスト名は各自の環境に読み替えて下さい。
 [http://localhost:8000/app_dev.php/hello/Fabien](http://localhost:8000/app_dev.php/hello/Fabien)
 
-## Postエンティティを作る
+## 2.Postエンティティを作る
 
 Entityを生成するコマンドを実行
 
@@ -170,7 +170,7 @@ Database schema created successfully!
 ```
 
 
-## コントローラー作成
+## 3. コントローラー作成
 
 一覧ページと、個別記事ページを作成します。
 
@@ -206,7 +206,28 @@ class BlogController extends Controller
 
 ## テンプレート作成
 
-TODO
+```
+<h1>Blog posts</h1>
+<table class="table">
+    <tr>
+        <td>Id</td>
+        <td>Title</td>
+        <td>CreatedAt</td>
+    </tr>
+    {# ここから、posts配列をループして、投稿記事の情報を表示 #}
+    {% for post in posts %}
+    <tr>
+        <td>{{ post.id }}</td>
+        <td><a href="">{{ post.title }}</a></td>
+        <td>{{ post.createdAt|date('Y/m/d H:i') }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="3">No posts found</td>
+    </tr>
+    {% endfor %}
+</table>
+```
 
 データを入れてみます。
 ```
