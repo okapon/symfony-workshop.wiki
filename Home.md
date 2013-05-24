@@ -80,7 +80,15 @@ new file: src/My/BlogBundle/Resources/views/Default/index.html.twig
 new file: src/My/BlogBundle/Tests/Controller/DefaultControllerTest.php
 ```
 
-http://localhost:8000/app_dev.php/hello/Fabien
+サーバーを起動します。
+php5.4なら、PHP Built-in Web Serverを利用するのが簡単です。
+
+```
+$ php -S localhost:8000 -t /path/to/work/Symfony/web/
+```
+
+ホスト名は各自の環境に読み替えて下さい。
+[http://localhost:8000/app_dev.php/hello/Fabien](http://localhost:8000/app_dev.php/hello/Fabien)
 
 ## Postエンティティを作る
 
