@@ -247,7 +247,7 @@ mysql> INSERT INTO Post (title, body, createdAt, UpdatedAt) values ('初めて�
 
 ### コントローラー
 
-```
+```php
 class BlogController extends Controller
 {
     // ...
@@ -277,6 +277,57 @@ class BlogController extends Controller
 <p>{{ post.body|nl2br }}</p>
 ```
 
+以下のURLにアクセスしてみます。
+
+[http://localhost:8000/app_dev.php/blog/1/show](http://localhost:8000/app_dev.php/blog/1/show)
+
+記事の詳細が表示されます。
+
+記事
+---
+
+記事一覧ページと記事詳細ページをリンクでつなぎます。
+
+コントローラーの `@Route` アノテーションにnameをつけて、テンプレートに記述します。
+
+### コントローラー
+```php
+class BlogController extends Controller
+{
+    /**
+     * @Route("/", name="blog_index")
+     */
+    public function indexAction()
+    // ...
+
+    /**
+     * @Route("/{id}/show", name="blog_show")
+     */
+    public function showAction($id)
+    // ...
+```
+
+### テンプレート
+
+```html
+    // ...
+    {% for post in posts %}
+    <tr>
+        <td>{{ post.id }}</td>
+        <td><a href="{{ path('blog_show', {'id': post.id}) }}">{{ post.title }}</a></td>
+        <td>{{ post.createdAt|date('Y/m/d H:i') }}</td>
+    </tr>
+    // ...
+```
+
+```html
+src/My/BlogBundle/Resources/views/Blog/show.html.twig の末尾に追記
+<h1>{{ post.title }}</h1>
+<p><small>Created: {{ post.createdAt|date('Y/m/d H:i') }}</small></p>
+<p>{{ post.body|nl2br }}</p>
+<p><a href="{{ path('blog_index') }}">一覧に戻る</a></p>
+```
+
 bootstrapを導入
 --------------
 
@@ -304,7 +355,69 @@ Installing assets for Sensio\Bundle\DistributionBundle into web/bundles/sensiodi
 
 ベーステンプレートの作成し、それを継承するようにします。
 
-TODO
+まず、base.html.twigの作成
+
+```
+src/My/BlogBundle/Resources/views/base.html.twig
+
+<!doctype html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+  {% block stylesheets %}
+  <link rel="stylesheet" href="{{ asset('bundles/myblog/bootstrap/css/bootstrap.min.css') }}">
+  {% endblock stylesheets %}
+
+  <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/1.8/jquery.min.js"></script>
+
+  <title>{% block title %}{{ block('page_title') }} - MyBlog{% endblock title %}</title>
+</head>
+<body>
+  <div class="container">
+    <div class="content">
+      <div class="page-header">
+        <h1>My Blog</h1>
+      </div>
+
+      <div class="row">
+        <h2>
+          {% block page_title %}{% endblock page_title %}
+        </h2>
+        {% block content %}{% endblock content %}
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2013 日本Symfonyユーザー会</p>
+    </footer>
+  </div>
+
+  {% block javascripts %}{% endblock javascripts %}
+</body>
+</html>
+```
+
+index.html.twig、show.html.twigに追記し、先程まで書いていたHTMLタグを{% block content %} ブロックで囲むようにします。
+その際ですが、`<h1>`タグは消し、`{% block page_title 'Blog Posts' %}` page_titleを代わりに定義します。
+
+```
+src/My/BlogBundle/Resources/views/Blog/index.html.twig
+
+{% extends 'MyBlogBundle::base.html.twig' %}
+
+{% block page_title 'Blog Posts' %}
+
+{% block content %}
+ <table class="table">
+     <tr>
+
+     // ...
+     </tr>
+     {% endfor %}
+ </table>
+{% endblock content %}
+```
 
 ## フォームの作成
 
