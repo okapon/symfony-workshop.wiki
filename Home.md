@@ -447,7 +447,37 @@ use My\BlogBundle\Entity\Post;
 class BlogController extends Controller
 {
     // ...
+    /**
+     * @Route("/new", name="blog_new")
+     */
+    public function newAction(Request $request)
+    {
+        // フォームの組立
+        $form = $this->createFormBuilder(new Post())
+            ->add('title')
+            ->add('body')
+            ->getForm();
 
+        if ('POST' === $request->getMethod()) {
+            $form->bind($request);
+            // バリデーション
+            if ($form->isValid()) {
+                // エンティティを永続化
+                $post = $form->getData();
+                $post->setCreatedAt(new \DateTime());
+                $post->setUpdatedAt(new \DateTime());
+                $em = $this->getDoctrine()->getManager();
+                $em->persist($post);
+                $em->flush();
+
+                return $this->redirect($this->generateUrl('blog_index'));
+            }
+        }
+
+        return array(
+            'form' => $form->createView(),
+         );
+    }
 }
 ```
 
