@@ -169,10 +169,13 @@ Creating database schema...
 Database schema created successfully!
 ```
 
+## 3. ページの作成
 
-## 3. コントローラー作成
+ここから記事の一覧ページと個別記事ページを作成します。
 
-一覧ページと、個別記事ページを作成します。
+まずは記事の一覧ページからです。
+
+### コントローラー作成
 
 annotationを用いてroutingを定義します。
 
@@ -223,21 +226,56 @@ class BlogController extends Controller
     </tr>
     {% else %}
     <tr>
-        <td colspan="3">No posts found</td>
+        <td colspan="3">No Posts</td>
     </tr>
     {% endfor %}
 </table>
 ```
+
+以下のURLにアクセスしてみます。
+
+[http://localhost:8000/app_dev.php/blog/](http://localhost:8000/app_dev.php/blog/)
 
 データを入れてみます。
 ```
 mysql> INSERT INTO Post (title, body, createdAt, UpdatedAt) values ('初めての投稿', '初めての投稿です。', NOW(), NOW());
 ```
 
-以下にアクセスして表示を確認してみて下さい。
+再度アクセスすると記事が表示されます。
 
-http://localhost:8000/app_dev.php/blog/
+続いて個別記事ページを作ります。
 
+### コントローラー
+
+```
+class BlogController extends Controller
+{
+    // ...
+
+    /**
+     * @Route("/{id}/show")
+     */
+    public function showAction($id)
+    {
+        $em = $this->get('doctrine')->getManager();
+        $post = $em->getRepository('MyBlogBundle:Post')->find($id);
+
+        if (!$post) {
+            throw $this->createNotFoundException('The post does not exist');
+        }
+
+        return array('post' => $post);
+    }
+}
+```
+
+### テンプレート
+
+```
+<h1>{{ post.title }}</h1>
+<p><small>Created: {{ post.createdAt|date('Y/m/d H:i') }}</small></p>
+<p>{{ post.body|nl2br }}</p>
+```
 
 bootstrapを導入
 --------------
