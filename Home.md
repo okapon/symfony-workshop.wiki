@@ -188,7 +188,7 @@ class BlogController extends Controller
      */
     public function indexAction()
     {
-        $em = $this->get('doctrine')->getEntityManager();
+        $em = $this->get('doctrine')->getManager();
         $posts = $em->getRepository('MyBlogBundle:Post')->findAll();
 
         return array('posts' => $posts);
