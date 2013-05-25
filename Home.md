@@ -327,8 +327,7 @@ src/My/BlogBundle/Resources/views/Blog/show.html.twig の末尾に追記
 <p><a href="{{ path('blog_index') }}">一覧に戻る</a></p>
 ```
 
-bootstrapを導入
---------------
+## 4.bootstrapを導入
 
 ※ブログチュートリアルとは直接関係がないので余裕があればやってみて下さい。
 
@@ -432,7 +431,7 @@ src/My/BlogBundle/Resources/views/Blog/show.html.twig
 <p><a href="{{ path('blog_index') }}">一覧に戻る</a></p>
 {% endblock content %}
 ```
-## 4 新規作成・編集・削除機能の作成
+## 5.新規作成・編集・削除機能の作成
 
 まずは新規作成から
 
