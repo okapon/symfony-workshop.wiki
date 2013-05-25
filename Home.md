@@ -506,6 +506,21 @@ src/My/BlogBundle/Resources/views/Blog/index.html.twig
   // ...
 ```
 
+new.thml.twigの追加
+```
+src/My/BlogBundle/Resources/views/Blog/new.html.twig を追加
+
+{% extends 'MyBlogBundle::base.html.twig' %}
+
+{% block page_title '新規作成' %}
+
+{% block content %}
+<form action="{{ path('blog_new') }}" method="post" {{ form_enctype(form) }}>
+  {{ form_widget(form) }}
+  <button class="btn btn-primary">作成</button>
+</form>
+{% endblock content %}
+```
 ## 6.バリデーションの作成
 
 上の方にuse文を追記
