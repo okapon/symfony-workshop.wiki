@@ -445,6 +445,7 @@ Controllerの先頭の方でuse文を追記しますので注意して下さい�
 <?php
 // ...
 
+use Symfony\Component\HttpFoundation\Request;
 use My\BlogBundle\Entity\Post;
 
 class BlogController extends Controller
