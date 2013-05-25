@@ -156,7 +156,7 @@ Generating the entity code: OK
 MySQLにテーブルを作成します
 
 ```
-$ php app/console  doctrine:database:create
+$ php app/console doctrine:database:create
 $ php app/console doctrine:schema:create
 ```
 
