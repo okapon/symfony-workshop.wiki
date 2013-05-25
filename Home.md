@@ -327,7 +327,7 @@ src/My/BlogBundle/Resources/views/Blog/show.html.twig の末尾に追記
 <p><a href="{{ path('blog_index') }}">一覧に戻る</a></p>
 ```
 
-## 4.bootstrapを導入
+## pre-part4.bootstrapを導入してみる
 
 ※ブログチュートリアルとは直接関係がないので余裕があればやってみて下さい。
 
