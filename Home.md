@@ -571,4 +571,14 @@ class Post
        }
     }
 ```
+
+
+
+テンプレート
+```
+
+    <td>操作</td>
+
+    <td><a class="btn btn-danger" href="{{ path('blog_delete', {'id':post.id}) }}">削除</a></td>
+```
 ## 8.編集機能の作成
