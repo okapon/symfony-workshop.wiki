@@ -210,6 +210,8 @@ class BlogController extends Controller
 
 ### テンプレート作成
 
+src/My/BlogBundle/Resources/views/Blog/index.html.twig
+
 ```
 <h1>Blog posts</h1>
 <table class="table">
