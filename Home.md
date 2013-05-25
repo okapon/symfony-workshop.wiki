@@ -431,7 +431,7 @@ src/My/BlogBundle/Resources/views/Blog/show.html.twig
 <p><a href="{{ path('blog_index') }}">一覧に戻る</a></p>
 {% endblock content %}
 ```
-## 5.新規作成・編集・削除機能の作成
+## 5.記事の新規作成ページ
 
 まずは新規作成から
 
@@ -485,9 +485,11 @@ index.html.twig に「新しい記事を書く」ボタンを設置
 src/My/BlogBundle/Resources/views/Blog/index.html.twig
 
 {% block content %}
+{# ここに新しい記事を書くボタンを設置してますよ #}
 <div>
   <a class="btn btn-primary" href="{{ path('blog_new') }}">新しい記事を書く</a>
 </div>
+
 <table class="table">
   <thead>
     <tr>
@@ -499,3 +501,37 @@ src/My/BlogBundle/Resources/views/Blog/index.html.twig
   <tbody>
   // ...
 ```
+
+## 6.バリデーションの作成
+
+上の方にuse文を追記
+
+```
+
+use Symfony\Component\Validator\Constraints as Assert;
+
+class Post
+{
+    // ...
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="title", type="string", length=255)
+     * @Assert\NotBlank()
+     * @Assert\Length(min="2", max="50")
+     */
+    private $title;
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="body", type="text")
+     * @Assert\NotBlank()
+     * @Assert\Length(min="10")
+     */
+    private $body;
+```
+
+## 7.削除機能の作成
+
+## 8.編集機能の作成
