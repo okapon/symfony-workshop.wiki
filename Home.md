@@ -569,6 +569,11 @@ class Post
        if (!$post) {
            throw $this->createNotFoundException('The post does not exist');
        }
+       // 削除
+       $em->remove($post);
+       $em->flush();
+
+       return $this->redirect($this->generateUrl('blog_index'));
     }
 ```
 
