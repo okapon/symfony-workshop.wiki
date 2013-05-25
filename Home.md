@@ -191,6 +191,7 @@ use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 
 /**
  * @Route("/blog")
+ * @Template()
  */
 class BlogController extends Controller
 {
