@@ -555,4 +555,20 @@ class Post
 
 ## 7.削除機能の作成
 
+コントローラーに追記
+```
+   // ...
+
+   /**
+    * @Route("/{id}/delete", name="blog_delete")
+    */
+   function deleteAction($id)
+   {
+       $em = $this->getDoctrine()->getEntityManager();
+       $post = $em->getRepository('MyBlogBundle:Post')->find($id);
+       if (!$post) {
+           throw $this->createNotFoundException('The post does not exist');
+       }
+    }
+```
 ## 8.編集機能の作成
