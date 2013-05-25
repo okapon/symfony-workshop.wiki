@@ -1,5 +1,9 @@
 # ブログチュートリアル
 
+## 参加者アンケート
+
+https://github.com/okapon/symfony-workshop/wiki/_pages
+
 ## プロジェクトファイル外観
 
 TODO
