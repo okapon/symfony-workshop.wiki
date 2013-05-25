@@ -507,6 +507,7 @@ src/My/BlogBundle/Resources/views/Blog/index.html.twig
 上の方にuse文を追記
 
 ```
+src/My/BlogBundle/Entity/Post.php
 
 use Symfony\Component\Validator\Constraints as Assert;
 
