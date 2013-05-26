@@ -699,10 +699,14 @@ src/My/BlogBundle/Resources/views/Blog/edit.html.twig
 {% block page_title '記事の編集' %}
 ```
 
-たったこれだけです。ページ名が「新規作成」のままではおかしいので「page_title」だけオーバーライドしています。
+たったこれだけです。
+ページ名が「新規作成」のままではおかしいので「page_title」だけオーバーライドし「記事の編集」に変更します。
 
 次に継承された方のnew.html.thmlを微修正します。
-Postクラスのidが存在しているかで、新規作成か編集かを判定します。
+
+フォームのPOST先が「/blog/new」のままでは、編集ではなく新しく記事が作成されてしまうため、編集用の場合には編集用のパスにPOST
+するようにします。
+新規作成なのか編集なのかは、postにidが存在しているかどうかで判定します。
 
 ```
 <form action="{{ post.id ? path('blog_edit', {'id': post.id}) : path('blog_new') }}"
