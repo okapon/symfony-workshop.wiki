@@ -187,11 +187,7 @@ Database schema created successfully!
 ```
 
 ※ 今回は簡易な方法でデータベースやテーブルの作成を行いましたが `doctrine:database:create` にはアプリケーションユーザーの権限で、`create database` ができてしまう権限の問題がありますので本番環境では実行できないようにしておくのが望ましいでしょう。
-また、`doctrine:schema:create` についても、Doctrineのマッピングは完璧ではないため意図した通りのSQLが発行できるとは限りません。本番環境などでは自分でSQLを実行し、そこからEntityを生成する方が良いでしょう。
-
-```
-
-```
+また、`doctrine:schema:create` についても、Doctrineのマッピングは完璧ではないため意図した通りのSQLが発行できるとは限りません。自分でSQLを実行し、そこからEntityを生成する方が良いでしょう。
 
 ## 3. ページの作成
 
@@ -364,6 +360,17 @@ src/My/BlogBundle/Resources/views/Blog/show.html.twig の末尾に追記
 <p>{{ post.body|nl2br }}</p>
 <p><a href="{{ path('blog_index') }}">一覧に戻る</a></p>
 ```
+
+余談：コマンド
+
+以下のコマンドで、symfonyで利用可能なコマンドの一覧が表示されます。
+
+```
+app/console
+```
+
+試しに `app/console router:debug` を実行してみて下さい。
+現在アプリケーションで有効になっているルーティング情報を見ることができます。
 
 ## pre-part4.bootstrapを導入してみる
 
