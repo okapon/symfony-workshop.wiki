@@ -1,6 +1,10 @@
 # ブログチュートリアル
 
+このチュートリアルは [Symfony勉強会#8](http://www.zusaar.com/event/704003) 向けのものです。
+
 ## 参加者アンケート
+
+よろしければご記入ください。
 
 https://github.com/okapon/symfony-workshop/wiki/_pages
 
@@ -12,6 +16,12 @@ TODO
 * ファイルの役割
 * フロントコントローラ、アプリケーションカーネル、コンフィギュレーションファイル
 
+# 0. Symfonyのインストールと設定
+
+インストールは完了していることが前提です。インストールの仕方は以下を参考に行なって下さい。
+
+http://docs.symfony.gr.jp/symfony2/book/installation.html
+
 # 1.バンドル生成
 
 MyBlogBundleを作成する
@@ -21,6 +31,9 @@ MyBlogBundleを作成する
 ```
 $ php app/console generate:bundle --namespace=My/BlogBundle --format=annotation
 ```
+
+コマンドを実行したら、Enterキーを押して進めていって下さい。
+途中 `yes` に書き換える箇所があるので注意して下さい。
 
 ```
   Welcome to the Symfony2 bundle generator
@@ -40,7 +53,7 @@ Target directory [/path/to/work/Symfony/src]:
 To help you get started faster, the command can generate some
 code snippets for you.
 
-Do you want to generate the whole directory structure [no]? yes
+Do you want to generate the whole directory structure [no]? yes ← 後でtwitter bootstrapを導入するためyesに
 
 
   Summary before generation
@@ -93,6 +106,9 @@ $ php -S localhost:8000 -t /path/to/work/Symfony/web/
 
 ホスト名は各自の環境に読み替えて下さい。
 [http://localhost:8000/app_dev.php/hello/Fabien](http://localhost:8000/app_dev.php/hello/Fabien)
+
+このURLにアクセスすると `src/My/BlogBundle/Controller/BlogController.php` の `indexAction()` が実行されます。
+どのURLにアクセスすると、どのコントローラーが呼ばれるかは、`@Route` アノテーションに記述された内容で決定されます。
 
 ## 2.Postエンティティを作る
 
@@ -155,22 +171,25 @@ Generating the entity code: OK
 > 	new file:   src/My/BlogBundle/Entity/PostRepository.php
 
 
-### テーブル作成
+### データベース&テーブル作成
 
-MySQLにテーブルを作成します
+MySQLの設定(parameters.yml)の設定・権限がうまくいっていれば、下記コマンドでテーブルを作成することができます。
 
 ```
 $ php app/console doctrine:database:create
 $ php app/console doctrine:schema:create
-```
 
-MySQLの設定(parameters.yml)の設定がうまくいっていれば、下記の通りテーブルスキーマーが生成されます。
-
-```
 ATTENTION: This operation should not be executed in a production environment.
 
 Creating database schema...
 Database schema created successfully!
+```
+
+※ 今回は簡易な方法でデータベースやテーブルの作成を行いましたが `doctrine:database:create` にはアプリケーションユーザーの権限で、`create database` ができてしまう権限の問題がありますので本番環境では実行できないようにしておくのが望ましいでしょう。
+また、`doctrine:schema:create` についても、Doctrineのマッピングは完璧ではないため意図した通りのSQLが発行できるとは限りません。本番環境などでは自分でSQLを実行し、そこからEntityを生成する方が良いでしょう。
+
+```
+
 ```
 
 ## 3. ページの作成
@@ -219,11 +238,14 @@ src/My/BlogBundle/Resources/views/Blog/index.html.twig
 ```
 <h1>Blog posts</h1>
 <table class="table">
+  <thead>
     <tr>
-        <td>Id</td>
-        <td>Title</td>
-        <td>CreatedAt</td>
+        <td>ID</td>
+        <td>タイトル</td>
+        <td>作成日</td>
     </tr>
+  </thead>
+  <tbody>
     {# ここから、posts配列をループして、投稿記事の情報を表示 #}
     {% for post in posts %}
     <tr>
@@ -236,6 +258,7 @@ src/My/BlogBundle/Resources/views/Blog/index.html.twig
         <td colspan="3">No Posts</td>
     </tr>
     {% endfor %}
+  </tbody>
 </table>
 ```
 
@@ -243,12 +266,14 @@ src/My/BlogBundle/Resources/views/Blog/index.html.twig
 
 [http://localhost:8000/app_dev.php/blog/](http://localhost:8000/app_dev.php/blog/)
 
-データを入れてみます。
+データベースにデータが入っていないので「No Posts」と表示されると思います。
+それではデータベースにデータを入れてみます。
+
 ```
-mysql> INSERT INTO Post (title, body, createdAt, UpdatedAt) values ('初めての投稿', '初めての投稿です。', NOW(), NOW());
+mysql> INSERT INTO Post (title, body, createdAt, updatedAt) values ('初めての投稿', '初めての投稿です。', NOW(), NOW());
 ```
 
-再度アクセスすると記事が表示されます。
+再度アクセスすると追加した記事が表示されます。
 
 続いて個別記事ページを作ります。
 
@@ -291,7 +316,7 @@ class BlogController extends Controller
 記事の詳細が表示されます。
 
 記事
----
+----
 
 記事一覧ページと記事詳細ページをリンクでつなぎます。
 
@@ -314,15 +339,19 @@ class BlogController extends Controller
     // ...
 ```
 
+@Route に `name=""`をつけることで、そのルートに対して名前をつけることができます。つけたルート名を利用してテンプレート内でリンクを張る事ができます。
+nameをつけていない場合、[ベンダープレフィックス]_[バンドル名]_[コントローラー名]_[アクション名]になります。
+上記コントローラーのアクションの場合 `my_blog_blog_index` や `my_blog_blog_showになります` 。
+
 ### テンプレート
 
 ```html
     // ...
     {% for post in posts %}
     <tr>
-        <td>{{ post.id }}</td>
-        <td><a href="{{ path('blog_show', {'id': post.id}) }}">{{ post.title }}</a></td>
-        <td>{{ post.createdAt|date('Y/m/d H:i') }}</td>
+      <td>{{ post.id }}</td>
+      <td><a href="{{ path('blog_show', {'id': post.id}) }}">{{ post.title }}</a></td>
+      <td>{{ post.createdAt|date('Y/m/d H:i') }}</td>
     </tr>
     // ...
 ```
@@ -559,7 +588,7 @@ class Post
 
 ## 7.削除機能の作成
 
-コントローラーに追記
+BlogControllerに追記
 ```
    // ...
 
@@ -581,13 +610,109 @@ class Post
     }
 ```
 
-
-
 テンプレート
 ```
-
-    <td>操作</td>
-
-    <td><a class="btn btn-danger" href="{{ path('blog_delete', {'id':post.id}) }}">削除</a></td>
+    <tr>
+      <td>ID</td>
+      <td>タイトル</td>
+      <td>作成日</td>
+      <td>操作</td> ←追記
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>{{ post.id }}</td>
+      <td><a href="{{ path('blog_show', {'id': post.id}) }}">{{ post.title }}</a></td>
+      <td>{{ post.createdAt|date('Y/m/d H:i') }}</td>
+      <td><a class="btn btn-danger" href="{{ path('blog_delete', {'id':post.id}) }}">削除</a></td> ←追記
+    </tr>
+  </tbody>
 ```
+
 ## 8.編集機能の作成
+
+コントローラーにeditActionを追記します。
+
+```php
+    // ...
+
+    public function newAction(Request $request)
+    {
+        // ...
+        return array(
+             'post' => $post, ← 追加
+             'form' => $form->createView(),
+        );
+    }
+
+    // ...
+
+    /**
+     * @Route("/{id}/edit", name="blog_edit")
+     */
+    public function editAction(Request $request, $id)
+    {
+        // DBから取得
+        $em = $this->getDoctrine()->getManager();
+        $post = $em->getRepository('MyBlogBundle:Post')->find($id);
+        if (!$post) {
+            throw $this->createNotFoundException('The post does not exist');
+        }
+
+        // フォームの組立
+        $form = $this->createFormBuilder($post)
+            ->add('title')
+            ->add('body')
+            ->getForm();
+
+        // バリデーション
+        if ('POST' === $request->getMethod()) {
+            $form->bind($request);
+            if ($form->isValid()) {
+                // 更新されたエンティティをデータベースに保存
+                $post = $form->getData();
+                $post->setUpdatedAt(new \DateTime());
+                $em->flush();
+
+                return $this->redirect($this->generateUrl('blog_index'));
+            }
+        }
+
+        return array(
+            'post' => $post,
+            'form' => $form->createView(),
+        );
+    }
+```
+
+
+### テンプレート
+
+編集ページ用のテンプレート、edit.html.twig を作成します。
+
+編集ページの構成は基本的に新規作成ページと同じであるため、継承を利用して作成します。
+
+src/My/BlogBundle/Resources/views/Blog/edit.html.twig
+```
+{% extends 'MyBlogBundle:Blog:new.html.twig' %}
+
+{% block page_title '記事の編集' %}
+```
+
+たったこれだけです。ページ名が「新規作成」のままではおかしいので「page_title」だけオーバーライドしています。
+
+次に継承された方のnew.html.thmlを微修正します。
+Postクラスのidが存在しているかで、新規作成か編集かを判定します。
+
+```
+<form action="{{ post.id ? path('blog_edit', {'id': post.id}) : path('blog_new') }}"
+ method="post" {{ form_enctype(form) }}>
+```
+
+最後にindex.html.twigに編集ボタンを設置します。
+
+```
+<td><a class="btn" href="{{ path('blog_edit', {'id':post.id}) }}">編集</a> <a class="btn btn-danger" href="{{ path('blog_delete', {'id':post.id}) }}">削除</a></td>
+```
+
+これで完成です。
