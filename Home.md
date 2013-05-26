@@ -624,7 +624,7 @@ BlogControllerに追記
       <td>{{ post.id }}</td>
       <td><a href="{{ path('blog_show', {'id': post.id}) }}">{{ post.title }}</a></td>
       <td>{{ post.createdAt|date('Y/m/d H:i') }}</td>
-      <td><a class="btn btn-danger" href="{{ path('blog_delete', {'id':post.id}) }}">削除</a></td> ←追記
+      <td><a class="btn btn-danger" href="{{ path('blog_delete', {'id':post.id}) }}">削除</a></td>
     </tr>
   </tbody>
 ```
@@ -638,9 +638,12 @@ BlogControllerに追記
 
     public function newAction(Request $request)
     {
+        $post = $post = new Post();
+        $form = $this->createFormBuilder($post)
         // ...
+
         return array(
-             'post' => $post, ← 追加
+             'post' => $post, // ← 追加
              'form' => $form->createView(),
         );
     }
@@ -710,7 +713,9 @@ src/My/BlogBundle/Resources/views/Blog/edit.html.twig
 
 ```
 <form action="{{ post.id ? path('blog_edit', {'id': post.id}) : path('blog_new') }}"
- method="post" {{ form_enctype(form) }}>
+    method="post" {{ form_enctype(form) }}>
+  {{ form_widget(form) }}
+<button class="btn btn-primary">{% if post.id %}編集{% else %}作成{% endif %}</button>
 ```
 
 最後にindex.html.twigに編集ボタンを設置します。
