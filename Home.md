@@ -1,6 +1,7 @@
 # ブログチュートリアル
 
 このチュートリアルは [Symfony勉強会#8](http://www.zusaar.com/event/704003) 向けのものです。
+質問や、間違っている箇所がある場合には [@okapon_pon](https://twitter.com/okapon_pon)までメッセージください。
 
 ## 参加者アンケート
 
