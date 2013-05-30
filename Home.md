@@ -1,7 +1,9 @@
-# ブログチュートリアル
+# Symfony勉強会 #8 ブログチュートリアル
 
 このチュートリアルは [Symfony勉強会#8](http://www.zusaar.com/event/704003) 向けのものです。
-質問や、間違っている箇所がある場合には [@okapon_pon](https://twitter.com/okapon_pon)までメッセージください。
+当日のワークショップで作成したアプリがご確認いただけいます。
+
+質問や、間違っている箇所があった場合には [@okapon_pon](https://twitter.com/okapon_pon)までお気軽にメッセージください。
 
 ## 参加者アンケート
 
@@ -19,13 +21,27 @@ TODO
 
 # 0. Symfonyのインストールと設定
 
-インストールは完了していることが前提です。インストールの仕方は以下を参考に行なって下さい。
+インストールは完了した上でワークショップにはご参加いただきました。
+新しくアプリの作成される方は以下のインストール手順をご参考下さい。
 
 http://docs.symfony.gr.jp/symfony2/book/installation.html
+
+もし、php5.4を利用されているなら、わざわざWEBサーバーのセットアップを行わなくて済むので、built-in serverを利用されることをオススメします。
+
+WEBサーバーを起動します。
+php5.4なら、PHP Built-in Web Serverを利用するのが簡単です。
+
+```
+$ php -S localhost:8000 -t /path/to/work/Symfony/web/
+```
+
+http://localhost:8000 にアクセスしてみて wellcomeページが表示されればインストールは成功です。
 
 # 1.バンドル生成
 
 MyBlogBundleを作成する
+
+Symfony2では、アプリケーションはバンドル単位で作成していきます。実はSymfonyのフレームワーク自体も全てバンドルで構成されているのですが、ひとまずバンドルというものを作成してその中にコードを書いてくのだと理解して進んで下さい。
 
 以下のコマンドを実行
 
@@ -98,13 +114,7 @@ new file: src/My/BlogBundle/Resources/views/Default/index.html.twig
 new file: src/My/BlogBundle/Tests/Controller/DefaultControllerTest.php
 ```
 
-サーバーを起動します。
-php5.4なら、PHP Built-in Web Serverを利用するのが簡単です。
-
-```
-$ php -S localhost:8000 -t /path/to/work/Symfony/web/
-```
-
+ページにアクセスしてみます。
 ホスト名は各自の環境に読み替えて下さい。
 [http://localhost:8000/app_dev.php/hello/Fabien](http://localhost:8000/app_dev.php/hello/Fabien)
 
