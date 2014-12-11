@@ -242,7 +242,7 @@ class BlogController extends Controller
 
 src/My/BlogBundle/Resources/views/Blog/index.html.twig
 
-```
+```html
 <h1>Blog posts</h1>
 <table class="table">
   <thead>
@@ -310,7 +310,7 @@ class BlogController extends Controller
 
 ### テンプレート
 
-```
+```html
 <h1>{{ post.title }}</h1>
 <p><small>Created: {{ post.createdAt|date('Y/m/d H:i') }}</small></p>
 <p>{{ post.body|nl2br }}</p>
@@ -411,7 +411,7 @@ Installing assets for Sensio\Bundle\DistributionBundle into web/bundles/sensiodi
 
 まず、base.html.twigの作成
 
-```
+```html
 src/My/BlogBundle/Resources/views/base.html.twig
 
 <!doctype html>
@@ -455,7 +455,7 @@ src/My/BlogBundle/Resources/views/base.html.twig
 index.html.twig、show.html.twigに追記し、先程まで書いていたHTMLタグを{% block content %} ブロックで囲むようにします。
 その際ですが、`<h1>`タグは消し、`{% block page_title 'Blog Posts' %}` page_titleを代わりに定義します。
 
-```
+```html
 src/My/BlogBundle/Resources/views/Blog/index.html.twig
 
 {% extends 'MyBlogBundle::base.html.twig' %}
@@ -473,7 +473,7 @@ src/My/BlogBundle/Resources/views/Blog/index.html.twig
 {% endblock content %}
 ```
 
-```
+```html
 src/My/BlogBundle/Resources/views/Blog/show.html.twig
 
 {% extends 'MyBlogBundle::base.html.twig' %}
@@ -537,7 +537,8 @@ class BlogController extends Controller
 ```
 
 index.html.twig に「新しい記事を書く」ボタンを設置
-```
+
+```html
 src/My/BlogBundle/Resources/views/Blog/index.html.twig
 
 {% block content %}
@@ -559,7 +560,8 @@ src/My/BlogBundle/Resources/views/Blog/index.html.twig
 ```
 
 new.thml.twigの追加
-```
+
+```html
 src/My/BlogBundle/Resources/views/Blog/new.html.twig を追加
 
 {% extends 'MyBlogBundle::base.html.twig' %}
@@ -577,7 +579,7 @@ src/My/BlogBundle/Resources/views/Blog/new.html.twig を追加
 
 上の方にuse文を追記
 
-```
+```php
 src/My/BlogBundle/Entity/Post.php
 
 use Symfony\Component\Validator\Constraints as Assert;
@@ -607,7 +609,7 @@ class Post
 ## 7.削除機能の作成
 
 BlogControllerに追記
-```
+```php
    // ...
 
    /**
@@ -629,7 +631,8 @@ BlogControllerに追記
 ```
 
 テンプレート
-```
+
+```html
     <tr>
       <td>ID</td>
       <td>タイトル</td>
@@ -729,7 +732,7 @@ src/My/BlogBundle/Resources/views/Blog/edit.html.twig
 するようにします。
 新規作成なのか編集なのかは、postにidが存在しているかどうかで判定します。
 
-```
+```html
 <form action="{{ post.id ? path('blog_edit', {'id': post.id}) : path('blog_new') }}"
     method="post" {{ form_enctype(form) }}>
   {{ form_widget(form) }}
@@ -738,7 +741,7 @@ src/My/BlogBundle/Resources/views/Blog/edit.html.twig
 
 最後にindex.html.twigに編集ボタンを設置します。
 
-```
+```html
 <td><a class="btn" href="{{ path('blog_edit', {'id':post.id}) }}">編集</a> <a class="btn btn-danger" href="{{ path('blog_delete', {'id':post.id}) }}">削除</a></td>
 ```
 
