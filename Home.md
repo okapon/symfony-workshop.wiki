@@ -492,7 +492,7 @@ src/My/BlogBundle/Resources/views/Blog/show.html.twig
 
 Controllerの先頭の方でuse文を追記しますので注意して下さい。
 
-```
+```php
 <?php
 // ...
 
