@@ -2,6 +2,7 @@
 
 このチュートリアルは [Symfony勉強会#8](http://www.zusaar.com/event/704003) 向けのものです。
 当日のワークショップで作成したアプリがご確認いただけいます。
+Symfonyのバージョンは Symfony2.2.1
 
 質問や、間違っている箇所があった場合には [@okapon_pon](https://twitter.com/okapon_pon)までお気軽にメッセージください。
 
